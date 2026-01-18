@@ -13,7 +13,7 @@ A Rust-powered MCP (Model Context Protocol) server providing AI assistants with 
 
 | Feature | narsil-mcp | XRAY | Serena | GitHub MCP |
 |---------|------------|------|--------|------------|
-| **Languages** | 32 | 4 | 30+ (LSP) | N/A |
+| **Languages** | 33 | 4 | 30+ (LSP) | N/A |
 | **Neural Search** | Yes | No | No | No |
 | **Taint Analysis** | Yes | No | No | No |
 | **SBOM/Licenses** | Yes | No | No | Partial |
@@ -33,7 +33,7 @@ A Rust-powered MCP (Model Context Protocol) server providing AI assistants with 
 ### Why Choose narsil-mcp?
 
 - **Written in Rust** - Blazingly fast, memory-safe, single binary (~30MB)
-- **Tree-sitter powered** - Accurate, incremental parsing for 32 languages
+- **Tree-sitter powered** - Accurate, incremental parsing for 33 languages
 - **Zero config** - Point at repos and go
 - **MCP compliant** - Works with Claude, Cursor, VS Code Copilot, Zed, and any MCP client
 - **Privacy-first** - Fully local, no data leaves your machine
@@ -79,6 +79,7 @@ A Rust-powered MCP (Model Context Protocol) server providing AI assistants with 
 | **PowerShell** | `.ps1`, `.psm1`, `.psd1` | functions, classes, enums |
 | **Nix** | `.nix` | bindings |
 | **Groovy** | `.groovy`, `.gradle` | methods, classes, interfaces, enums, functions |
+| **Odin** | `.odin` | procedures, structs, enums, constants, variables |
 
 ## Installation
 
@@ -931,7 +932,7 @@ narsil-mcp --repos /path/to/repo/src --repos /path/to/repo/lib
 
 ### Completed
 
-- [x] Multi-language symbol extraction (32 languages)
+- [x] Multi-language symbol extraction (33 languages)
 - [x] Full-text search with Tantivy (BM25 ranking)
 - [x] Hybrid search (BM25 + TF-IDF with RRF)
 - [x] AST-aware code chunking

@@ -4108,6 +4108,7 @@ impl CodeIntelEngine {
                     || path_str.ends_with(".cpp")
                     || path_str.ends_with(".cs")
                     || path_str.ends_with(".kt")
+                    || path_str.ends_with(".odin")
             })
             .map(|entry| entry.key().clone())
             .collect();
@@ -4348,6 +4349,7 @@ impl CodeIntelEngine {
                     || path_str.ends_with(".cpp")
                     || path_str.ends_with(".cs")
                     || path_str.ends_with(".kt")
+                    || path_str.ends_with(".odin")
             })
             .map(|entry| entry.key().clone())
             .collect();
@@ -4484,6 +4486,7 @@ impl CodeIntelEngine {
                     || path_str.ends_with(".tsx")
                     || path_str.ends_with(".go")
                     || path_str.ends_with(".rs")
+                    || path_str.ends_with(".odin")
             })
             .map(|entry| (entry.key().clone(), entry.value().clone()))
             .collect();
@@ -7748,6 +7751,8 @@ fn detect_language_from_path(path: &str) -> String {
         || path.ends_with(".svh")
     {
         "verilog".to_string()
+    } else if path.ends_with(".odin") {
+        "odin".to_string()
     } else {
         "unknown".to_string()
     }

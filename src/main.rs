@@ -231,6 +231,7 @@ async fn main() -> Result<()> {
             "c",
             "cpp",
             "java",
+            "odin",
         ] {
             lsp_config.enabled_languages.insert(lang.to_string(), true);
         }

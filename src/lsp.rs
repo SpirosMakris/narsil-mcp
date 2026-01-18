@@ -352,6 +352,7 @@ impl LspManager {
                 "jdtls".to_string(),
                 vec!["-data".to_string(), "/tmp/jdtls-workspace".to_string()],
             )),
+            "odin" => Ok(("ols".to_string(), vec![])),
             _ => Err(anyhow!("No LSP server configured for {}", language)),
         }
     }

@@ -471,6 +471,20 @@ impl LanguageParser {
                     (function_definition (identifier) @function.name) @function.def
                 "#,
             },
+            // Odin 
+            // Based on official tree-sitter-odin queries
+            LanguageConfig {
+                name: "odin".to_string(),
+                language: tree_sitter_odin::LANGUAGE.into(),
+                extensions: vec!["odin"],
+                symbol_query: r#"
+                    (procedure_declaration (identifier) @function.name) @function.def
+                    (struct_declaration (identifier) @struct.name) @struct.def
+                    (enum_declaration (identifier) @enum.name) @enum.def
+                    (union_declaration (identifier) @struct.name) @struct.def
+                    (const_declaration (identifier) @const.name) @const.def
+                "#,
+            },
         ];
 
         // Wrap configs in lazy wrappers (queries compiled on first use, not during init)
@@ -1732,6 +1746,63 @@ println greeting
         assert!(
             names.contains(&&"Status".to_string()),
             "Should find enum Status"
+        );
+    }
+
+    #[test]
+    fn test_parse_odin() {
+        let parser = LanguageParser::new().unwrap();
+        let content = r#"
+package main
+
+import "core:fmt"
+
+Color :: enum {
+    red,
+    green,
+    blue,
+}
+
+Vector3 :: struct {
+    x: f32,
+    y: f32,
+    z: f32,
+}
+
+PI :: 3.14159
+
+add :: proc(a: f32, b: f32) -> f32 {
+    return a + b
+}
+
+main :: proc() {
+    fmt.println("Hello from Odin!")
+    v := Vector3{1.0, 2.0, 3.0}
+    fmt.println(v)
+}
+        "#;
+
+        let parsed = parser.parse_file(Path::new("test.odin"), content).unwrap();
+        assert_eq!(parsed.language, "odin");
+        assert!(!parsed.symbols.is_empty());
+
+        let names: Vec<_> = parsed.symbols.iter().map(|s| &s.name).collect();
+        assert!(
+            names.contains(&&"Color".to_string()),
+            "Should find enum Color, found: {:?}",
+            names
+        );
+        assert!(
+            names.contains(&&"Vector3".to_string()),
+            "Should find struct Vector3"
+        );
+        assert!(
+            names.contains(&&"add".to_string()),
+            "Should find procedure add"
+        );
+        assert!(
+            names.contains(&&"main".to_string()),
+            "Should find procedure main"
         );
     }
 }
